@@ -1,0 +1,11 @@
+services:
+  chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      OLLAMA_ENDPOINT: ${OLLAMA_ENDPOINT:-http://host.docker.internal:11434/api/generate}
+      MODEL_NAME: ${MODEL_NAME:-llama3.2:3b}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-120}
+    volumes:
+      - ./eval:/app/eval
